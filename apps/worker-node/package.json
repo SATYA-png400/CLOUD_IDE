@@ -1,0 +1,15 @@
+{
+  "name": "@cloud-ide/worker-node",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "worker.js",
+  "dependencies": {
+    "bullmq": "^5.7.8",
+    "ioredis": "^5.4.1",
+    "@cloud-ide/db": "*"
+  },
+  "scripts": {
+    "start": "node worker.js",
+    "dev": "nodemon worker.js"
+  }
+}

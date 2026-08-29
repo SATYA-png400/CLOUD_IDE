@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String       @id @default(uuid())
+  username    String       @unique
+  submissions Submission[]
+}
+
+model Problem {
+  id            String       @id @default(uuid())
+  title         String
+  description   String
+  timeLimitMs   Int          @default(2000)
+  memoryLimitMb Int          @default(256)
+  isInteractive Boolean      @default(false)
+  maxQueries    Int?         @default(30)
+  testCases     TestCase[]
+  submissions   Submission[]
+}
+
+model TestCase {
+  id        String  @id @default(uuid())
+  problemId String
+  input     String
+  output    String
+  problem   Problem @relation(fields: [problemId], references: [id])
+}
+
+enum Verdict {
+  PENDING
+  ACCEPTED
+  WRONG_ANSWER
+  TIME_LIMIT_EXCEEDED
+  MEMORY_LIMIT_EXCEEDED
+  QUERY_LIMIT_EXCEEDED
+  RUNTIME_ERROR
+}
+
+model Submission {
+  id         String   @id @default(uuid())
+  problemId  String
+  userId     String?
+  sourceCode String
+  language   String
+  verdict    Verdict  @default(PENDING)
+  createdAt  DateTime @default(now())
+
+  problem Problem @relation(fields: [problemId], references: [id])
+  user    User?   @relation(fields: [userId], references: [id])
+}
