@@ -18,7 +18,8 @@ export default function MonacoWorkspace() {
   const socketRef = useRef(null);
 
   useEffect(() => {
-    socketRef.current = io('http://localhost:4000');
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+    socketRef.current = io(apiUrl);
 
     socketRef.current.on('connect', () => {
       console.log('Connected to API Gateway');
@@ -56,7 +57,8 @@ export default function MonacoWorkspace() {
     setIsInteractive(interactiveMode);
 
     try {
-      const res = await fetch('http://localhost:4000/api/submit', {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+      const res = await fetch(`${apiUrl}/api/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -82,7 +84,8 @@ export default function MonacoWorkspace() {
   const generateTestCases = async () => {
     setIsGenerating(true);
     try {
-      const res = await fetch('http://localhost:4000/api/generate-tests', {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+      const res = await fetch(`${apiUrl}/api/generate-tests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sourceCode, language })
