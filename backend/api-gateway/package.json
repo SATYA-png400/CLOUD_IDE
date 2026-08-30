@@ -4,12 +4,13 @@
   "type": "module",
   "main": "server.js",
   "dependencies": {
-    "express": "^4.19.2",
-    "socket.io": "^4.7.5",
+    "@cloud-ide/db": "*",
+    "@google/genai": "^2.19.0",
     "bullmq": "^5.7.8",
-    "ioredis": "^5.4.1",
     "cors": "^2.8.5",
-    "@cloud-ide/db": "*"
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "socket.io": "^4.7.5"
   },
   "devDependencies": {
     "nodemon": "^3.1.0"

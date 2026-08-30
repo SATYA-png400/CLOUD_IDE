@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+    "frontend",
+    "backend/*",
+    "database"
+  ],
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
 }

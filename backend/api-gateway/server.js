@@ -1,3 +1,5 @@
+import 'dotenv/config';
+import { GoogleGenAI } from '@google/genai';
 import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
@@ -95,7 +97,41 @@ app.post('/api/submit', async (req, res) => {
     res.json({ submissionId: submission.id });
   } catch (error) {
     console.error('Submission error:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    res.status(500).json({ error: error.message || 'Internal server error', stack: error.stack });
+  }
+});
+
+
+
+app.post('/api/generate-tests', async (req, res) => {
+  try {
+    const { sourceCode, language } = req.body;
+    
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(500).json({ error: 'GEMINI_API_KEY is not set in backend/api-gateway/.env' });
+    }
+
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+    const prompt = `
+      You are an expert competitive programming judge.
+      Analyze the following ${language} code, figure out what problem it's trying to solve, 
+      and generate a challenging Standard Input (STDIN) test case that includes edge cases.
+      ONLY output the raw text for the standard input. Do not include markdown formatting, backticks, or explanations.
+      
+      Code:
+      ${sourceCode}
+    `;
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.6-flash',
+      contents: prompt,
+    });
+
+    res.json({ input: response.text.trim() });
+  } catch (error) {
+    console.error('AI Generation error:', error);
+    res.status(500).json({ error: error.message || 'Failed to generate test cases' });
   }
 });
 

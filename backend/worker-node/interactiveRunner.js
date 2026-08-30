@@ -55,9 +55,9 @@ export const runInteractive = async (jobData, sandboxDir, publishEvent) => {
     // user stdout -> referee stdin
     userProcess.stdout.on('data', (data) => {
       const text = data.toString();
-      publishEvent(submissionId, 'terminal:stdout', { data: \`[User] \${text}\` });
+      publishEvent(submissionId, 'terminal:stdout', { data: `[User] ${text}` });
       
-      const lines = text.trim().split('\\n');
+      const lines = text.trim().split('\n');
       for (const _ of lines) {
         queries++;
         publishEvent(submissionId, 'judge:query_count', { count: queries, max: MAX_QUERIES });
@@ -75,7 +75,7 @@ export const runInteractive = async (jobData, sandboxDir, publishEvent) => {
     // referee stdout -> user stdin
     refereeProcess.stdout.on('data', (data) => {
       const text = data.toString();
-      publishEvent(submissionId, 'terminal:stdout', { data: \`[Judge] \${text}\` });
+      publishEvent(submissionId, 'terminal:stdout', { data: `[Judge] ${text}` });
       userProcess.stdin.write(data);
     });
 
