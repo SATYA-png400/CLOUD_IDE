@@ -2,6 +2,10 @@
 
 A full-stack, distributed online code editor and remote code execution engine built with a microservices architecture. This platform allows users to write, execute, and test code (C++, Python) in secure Docker sandboxes, featuring real-time terminal output and AI-powered test case generation.
 
+## 🎥 Live Demo
+*(Upload your screen recording or GIF here!)*
+![Demo Placeholder](https://via.placeholder.com/800x400.png?text=Add+Your+Demo+GIF+Here)
+
 ## 🚀 The Problem It Solves
 
 Standard online compilers often run code synchronously on the main server, making them vulnerable to malicious system calls, infinite loops, and heavy CPU load. 
